@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FoxBunnySimAvalonia.ViewModels"
+        x:DataType="vm:ParametersViewModel"
+        x:Class="FoxBunnySimAvalonia.Views.ParametersWindow"
+        Title="{Binding Title}"
+        Width="460" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#28221E">
+    <StackPanel Margin="24" Spacing="10">
+        <!-- the size of the board can only be chosen for a new game -->
+        <StackPanel IsVisible="{Binding IsNewGame}" Spacing="6">
+            <TextBlock Text="Board size" FontWeight="SemiBold"/>
+            <ListBox ItemsSource="{Binding BoardSizeLabels}" SelectedIndex="{Binding SelectedSizeIndex}">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+        </StackPanel>
+
+        <ItemsControl ItemsSource="{Binding Sliders}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="0,0,0,8">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding DisplayValue}" Foreground="#92AC6C"/>
+                            <TextBlock Text="{Binding Label}"/>
+                        </DockPanel>
+                        <Slider Minimum="{Binding Minimum}" Maximum="{Binding Maximum}"
+                                Value="{Binding Position}"
+                                SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Content="OK" Command="{Binding OkCommand}" IsDefault="True" Classes="accent"/>
+            <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
